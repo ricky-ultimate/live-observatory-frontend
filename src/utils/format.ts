@@ -24,3 +24,24 @@ export const magColor = (mag: number): string => {
   if (mag < 7.0) return "var(--orange)";
   return "var(--red)";
 };
+
+export const alertLevelColor = (
+  level: string | null
+): string => {
+  switch (level) {
+    case "GREEN":
+    case "NORMAL":
+      return "var(--green)";
+    case "YELLOW":
+    case "ADVISORY":
+      return "var(--yellow)";
+    case "ORANGE":
+    case "WATCH":
+      return "var(--orange)";
+    case "RED":
+    case "WARNING":
+      return "var(--red)";
+    default:
+      return "var(--text-muted)";
+  }
+};
