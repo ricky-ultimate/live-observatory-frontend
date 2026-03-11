@@ -16,3 +16,11 @@ export const formatNumber = (n: number, decimals = 0): string =>
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   });
+
+export const magColor = (mag: number): string => {
+  if (mag < 2.0) return "var(--text-muted)";
+  if (mag < 4.0) return "var(--text-secondary)";
+  if (mag < 6.0) return "var(--yellow)";
+  if (mag < 7.0) return "var(--orange)";
+  return "var(--red)";
+};
