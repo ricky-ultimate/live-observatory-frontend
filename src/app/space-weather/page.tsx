@@ -13,7 +13,6 @@ import type {
   NormalizedSpaceWeatherAlert,
 } from "@/types/feeds";
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
 
 const kpColor = (kp: number): string => {
   if (kp >= 9) return "var(--red)";
@@ -21,13 +20,6 @@ const kpColor = (kp: number): string => {
   if (kp >= 5) return "var(--yellow)";
   return "var(--accent)";
 };
-
-const alertLevelColor = (kp: number | null): string => {
-  if (kp === null) return "var(--text-muted)";
-  return kpColor(kp);
-};
-
-// ─── Solar Wind Chart ─────────────────────────────────────────────────────────
 
 function SolarWindChart({ readings }: { readings: NormalizedSolarWind[] }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -85,7 +77,6 @@ function SolarWindChart({ readings }: { readings: NormalizedSolarWind[] }) {
 
     ctx.stroke();
 
-    // min/max labels
     ctx.font = `9px "IBM Plex Mono", monospace`;
     ctx.fillStyle = "var(--text-muted)";
     ctx.textAlign = "right";
@@ -107,7 +98,6 @@ function SolarWindChart({ readings }: { readings: NormalizedSolarWind[] }) {
   );
 }
 
-// ─── Solar Wind Stat Row ──────────────────────────────────────────────────────
 
 function StatItem({
   label,
@@ -226,8 +216,6 @@ function SolarWindSection() {
     </div>
   );
 }
-
-// ─── Kp Index ─────────────────────────────────────────────────────────────────
 
 function KpBar({ kp }: { kp: number }) {
   const color = kpColor(kp);
@@ -391,8 +379,6 @@ function KpSection() {
   );
 }
 
-// ─── Alerts ───────────────────────────────────────────────────────────────────
-
 function AlertItem({ alert }: { alert: NormalizedSpaceWeatherAlert }) {
   const lines = alert.message.split("\n").filter(Boolean);
   const headline = lines[0] ?? "";
@@ -512,8 +498,6 @@ function AlertsSection() {
     </div>
   );
 }
-
-// ─── Page ──────────────────────────────────────────────────────────────────────
 
 export default function SpaceWeatherPage() {
   return (

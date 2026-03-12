@@ -9,11 +9,7 @@ import { alertLevelColor } from "@/utils/format";
 import type {
   FeedEvent,
   NormalizedVolcano,
-  VolcanoColorCode,
-  VolcanoAlertLevel,
 } from "@/types/feeds";
-
-// ─── Helpers ──────────────────────────────────────────────────────────────────
 
 const ELEVATED_COLS = "90px 100px 200px 1fr 80px 160px";
 const MONITORED_COLS = "200px 1fr 80px 160px";
@@ -27,8 +23,6 @@ const cellBase: React.CSSProperties = {
   padding: "0 var(--space-2)",
   overflow: "hidden",
 };
-
-// ─── Table header ─────────────────────────────────────────────────────────────
 
 function TableHead({
   columns,
@@ -65,8 +59,6 @@ function TableHead({
     </div>
   );
 }
-
-// ─── Elevated row ─────────────────────────────────────────────────────────────
 
 function ElevatedRow({
   volcano,
@@ -169,8 +161,6 @@ function ElevatedRow({
   );
 }
 
-// ─── Monitored row ────────────────────────────────────────────────────────────
-
 function MonitoredRow({ volcano }: { volcano: NormalizedVolcano }) {
   return (
     <div
@@ -243,8 +233,6 @@ function MonitoredRow({ volcano }: { volcano: NormalizedVolcano }) {
     </div>
   );
 }
-
-// ─── History panel ────────────────────────────────────────────────────────────
 
 function HistoryPanel({
   vnum,
@@ -371,8 +359,6 @@ function HistoryPanel({
   );
 }
 
-// ─── Elevated section ─────────────────────────────────────────────────────────
-
 function ElevatedSection({
   selectedVnum,
   onSelect,
@@ -442,8 +428,6 @@ function ElevatedSection({
   );
 }
 
-// ─── Monitored section ────────────────────────────────────────────────────────
-
 function MonitoredSection() {
   const fetchResult = useFeedFetch<FeedEvent<NormalizedVolcano>[]>(
     "/api/feeds/volcanoes/monitored"
@@ -485,8 +469,6 @@ function MonitoredSection() {
     </div>
   );
 }
-
-// ─── Page ──────────────────────────────────────────────────────────────────────
 
 export default function VolcanoesPage() {
   const [selectedVolcano, setSelectedVolcano] =

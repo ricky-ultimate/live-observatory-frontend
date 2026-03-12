@@ -59,7 +59,6 @@ export function WebSocketProvider({
           listeners.forEach((fn) => fn(message));
         }
       } catch {
-        // discard malformed frames
       }
     };
 

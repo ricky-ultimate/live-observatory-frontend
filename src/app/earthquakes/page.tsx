@@ -11,8 +11,6 @@ import { magColor } from "@/utils/format";
 const GRID_COLS = "160px 80px 80px 90px 70px 1fr";
 const MAX_ROWS = 200;
 
-// ─── Meta item ─────────────────────────────────────────────────────────────────
-
 function MetaItem({ label, value }: { label: string; value: string }) {
   return (
     <span
@@ -42,8 +40,6 @@ function MetaItem({ label, value }: { label: string; value: string }) {
   );
 }
 
-// ─── Latest Event ──────────────────────────────────────────────────────────────
-
 function LatestEvent({ event }: { event: NormalizedEarthquake }) {
   const color = magColor(event.magnitude);
 
@@ -56,7 +52,6 @@ function LatestEvent({ event }: { event: NormalizedEarthquake }) {
           marginBottom: "var(--space-6)",
         }}
       >
-        {/* Magnitude */}
         <div style={{ flexShrink: 0 }}>
           <div
             style={{
@@ -107,7 +102,6 @@ function LatestEvent({ event }: { event: NormalizedEarthquake }) {
           </span>
         </div>
 
-        {/* Location */}
         <div style={{ flex: 1 }}>
           <div
             style={{
@@ -140,8 +134,6 @@ function LatestEvent({ event }: { event: NormalizedEarthquake }) {
           </span>
         </div>
       </div>
-
-      {/* Metadata row */}
       <div
         style={{
           display: "flex",
@@ -178,8 +170,6 @@ function LatestEvent({ event }: { event: NormalizedEarthquake }) {
     </div>
   );
 }
-
-// ─── Table header ──────────────────────────────────────────────────────────────
 
 const HEADERS: { label: string; align: "left" | "center" | "right" }[] = [
   { label: "Time", align: "left" },
@@ -221,8 +211,6 @@ function TableHeader() {
   );
 }
 
-// ─── Table row ─────────────────────────────────────────────────────────────────
-
 function EarthquakeRow({
   event,
   isFlashing,
@@ -251,7 +239,6 @@ function EarthquakeRow({
         (e.currentTarget as HTMLDivElement).style.background = "transparent";
       }}
     >
-      {/* TIME */}
       <div
         style={{
           fontFamily: "var(--font-mono)",
@@ -266,7 +253,6 @@ function EarthquakeRow({
         {new Date(event.recordedAt).toISOString()}
       </div>
 
-      {/* MAGNITUDE */}
       <div
         style={{
           fontFamily: "var(--font-mono)",
@@ -280,7 +266,6 @@ function EarthquakeRow({
         {event.magnitude.toFixed(1)}
       </div>
 
-      {/* DEPTH */}
       <div
         style={{
           fontFamily: "var(--font-mono)",
@@ -295,7 +280,6 @@ function EarthquakeRow({
         {event.depth.toFixed(1)}
       </div>
 
-      {/* SIGNIFICANCE */}
       <div
         style={{
           fontFamily: "var(--font-mono)",
@@ -310,7 +294,6 @@ function EarthquakeRow({
         {event.significance}
       </div>
 
-      {/* TSUNAMI */}
       <div
         style={{
           fontFamily: "var(--font-mono)",
@@ -324,7 +307,6 @@ function EarthquakeRow({
         {event.tsunami ? "YES" : "—"}
       </div>
 
-      {/* LOCATION */}
       <div
         style={{
           display: "flex",
@@ -353,8 +335,6 @@ function EarthquakeRow({
   );
 }
 
-// ─── Event Log ─────────────────────────────────────────────────────────────────
-
 function EventLog({
   events,
   flashIds,
@@ -377,8 +357,6 @@ function EventLog({
     </div>
   );
 }
-
-// ─── Page ──────────────────────────────────────────────────────────────────────
 
 export default function EarthquakesPage() {
   const fetchResult = useFeedFetch<FeedEvent<NormalizedEarthquake>[]>(
